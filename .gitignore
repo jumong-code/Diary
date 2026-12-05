@@ -1,0 +1,16 @@
+# Your private data: never commit these
+diary.json
+diary.json.tmp
+lock.json
+lock.json.tmp
+.window-profile/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
