@@ -1,9 +1,3 @@
-"""Private Diary: a password-protected diary that runs only on your own computer.
-
-Run this file (or double-click "My Diary.vbs" on Windows). It starts a small local
-server and opens the diary in its own window. Entries are saved in diary.json next
-to this file. Nothing is ever sent over the internet.
-"""
 import hashlib
 import hmac
 import html
@@ -61,7 +55,7 @@ def write_atomic(path, obj):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, path)  # atomic, so a crash can never leave a half-written file
+    os.replace(tmp, path)
 
 
 # --------------------------------------------------------------- password ---
@@ -230,7 +224,7 @@ def main():
         open_window(url, browser).wait()  # waits here until you close the diary window
         server.shutdown()                 # then the diary stops by itself
     else:
-        webbrowser.open(url)              # no Edge or Chrome found: use a normal browser tab
+        webbrowser.open(url)              
         print(f"Diary running at {url}\nPress Ctrl+C or close this window to stop it.")
         try:
             threading.Event().wait()
